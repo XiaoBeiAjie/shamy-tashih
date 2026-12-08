@@ -1,6 +1,13 @@
 # shamy-tashih
 
+[![PyPI version](https://img.shields.io/pypi/v/shamy-tashih.svg)](https://pypi.org/project/shamy-tashih/)
+[![Python versions](https://img.shields.io/pypi/pyversions/shamy-tashih.svg)](https://pypi.org/project/shamy-tashih/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![tests](https://github.com/omarelshamy25x/shamy-tashih/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-tashih/actions/workflows/tests.yml)
+
 Recover text that was typed on the wrong keyboard layout, and clean up Arabic typos.
+
+إصلاح النص المكتوب على تخطيط لوحة مفاتيح خاطئ، وتنظيف الأخطاء الشائعة.
 
 A user forgets to switch the keyboard, types a sentence, and gets `thilm rw]d` or `ghbdtn`
 instead of what they meant. This library turns it back: it knows where every key sits on
