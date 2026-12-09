@@ -209,16 +209,19 @@ def detect(text: str, limit: int = 5) -> list:
     """Rank the readings of ``text``, best first.
 
     A reading is a pair of layouts: the one that produced the text as it stands, and the one
-    the typist meant. The reading where both are the same layout is included, so "leave it
-    alone" competes with the conversions instead of being assumed.
+    the typist meant. The reading where both are the same layout is always included, so
+    "leave it alone" competes with the conversions instead of being assumed. Its score is
+    the ordinary text plausibility score for the best-ranked source layout, with no bonus for
+    being the identity. Conversions are tried only for source layouts meeting the coverage
+    threshold; mixed-script lines are not split into spans and re-typed with different layouts.
     """
     if not text.strip():
         return []
     candidates = []
     for source in layout_names():
+        candidates.append(Candidate(source, source, text, round(score(text, source), 3)))
         if coverage(text, source) < 0.99:
             continue
-        candidates.append(Candidate(source, source, text, round(score(text, source), 3)))
         for target in layout_names():
             if target == source:
                 continue

@@ -140,3 +140,17 @@ def test_empty_text_is_returned_unchanged():
 def test_detect_returns_nothing_for_blank_text():
     assert detect("") == []
     assert detect("  \n ") == []
+
+
+def test_detect_keeps_identity_for_lines_with_untypable_characters():
+    for text in ("مرحبا hello", "hello 😀", "prix 5€"):
+        best = detect(text)[0]
+        assert best.from_layout == best.to_layout
+        assert best.text == text
+        if text == "مرحبا hello":
+            assert best.score == 0.75
+        assert recover(text) == text
+
+
+def test_detect_can_be_indexed_for_a_line_with_an_emoji():
+    assert detect("hello 😀")[0].text == "hello 😀"
