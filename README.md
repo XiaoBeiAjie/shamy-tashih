@@ -4,6 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/shamy-tashih.svg)](https://pypi.org/project/shamy-tashih/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![tests](https://github.com/omarelshamy25x/shamy-tashih/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-tashih/actions/workflows/tests.yml)
+[![docs](https://img.shields.io/badge/docs-shamy%20hub-d7613c)](https://omarelshamy25x.github.io/shamy/)
 
 Recover text that was typed on the wrong keyboard layout, and clean up Arabic typos.
 
