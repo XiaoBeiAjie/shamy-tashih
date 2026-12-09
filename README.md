@@ -53,7 +53,11 @@ layout. Each candidate carries the pair of layouts, the converted text, a `score
 much the result looks like text in the target layout, a `confidence` (how far ahead of the
 next distinct reading it is) and `needs_ime` for the pinyin case below. The reading where
 the text is already correct is one of the candidates, so "leave it alone" competes with the
-conversions instead of being assumed.
+conversions instead of being assumed. This identity reading is included even when no single
+layout meets the 0.99 coverage threshold. Its score remains the ordinary text-plausibility
+score for the best-ranked source layout, without an identity bonus (for example, `مرحبا hello`
+gets `0.75`). Conversions are only tried for layouts meeting that threshold; a mixed-script
+line is not split and converted span by span.
 
 `recover(text, target="", source="")` picks one reading. With `target` it is an
 instruction: the keys are re-typed in that layout. Without it, it only fires when one
