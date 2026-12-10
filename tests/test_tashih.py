@@ -220,6 +220,35 @@ def test_cli_decodes_layout_only_with_the_flag():
     assert decoded.stdout.strip() == "\u0641\u0627\u0647\u0645\u0629 \u0642\u0635\u062f\u064a"
 
 
+@pytest.mark.parametrize("use_stdin", [False, True])
+def test_cli_to_latin_prints_us_keys_without_a_layout_note(use_stdin):
+    text = "فاهمة قصدي"
+    out = _run(
+        [sys.executable, "-m", "shamy_tashih", "--to-latin", *([] if use_stdin else [text])],
+        input=text + "\n" if use_stdin else None,
+        capture_output=True,
+        check=True,
+    )
+    assert out.stdout == "thilm rw]d\n"
+    assert out.stderr == ""
+
+
+@pytest.mark.parametrize(
+    "flags",
+    [("--layout",), ("--to", "ar"), ("--from", ""), ("--detect",),
+     ("--recover",), ("--layouts",), ("--digits",)],
+)
+def test_cli_to_latin_rejects_conflicting_options(flags):
+    out = _run(
+        [sys.executable, "-m", "shamy_tashih", "--to-latin", *flags],
+        input="",
+        capture_output=True,
+    )
+    assert out.returncode == 2
+    assert f"--to-latin cannot be used with {flags[0]}" in out.stderr
+    assert out.stdout == ""
+
+
 def test_cli_reads_standard_input():
     out = _run(
         [sys.executable, "-m", "shamy_tashih"],

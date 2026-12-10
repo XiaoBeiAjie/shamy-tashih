@@ -18,6 +18,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `--to-latin` prints the US keys that produce Arabic-layout text (#3).
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
