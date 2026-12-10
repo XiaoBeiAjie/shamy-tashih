@@ -99,11 +99,15 @@ hand and the jamo are joined into syllables the way an input method does (`gksrm
 ```
 shamy-tashih "thilm rw]d"                 # Arabic cleanup
 shamy-tashih --to ar "thilm rw]d"         # re-type the keys in Arabic
+shamy-tashih --to-latin "فاهمة قصدي"       # show the US keys: thilm rw]d
 shamy-tashih --to ru --from us "ghbdtn"   # ... and in Russian
 shamy-tashih --detect "ghbdtn"            # rank the readings
 shamy-tashih --layouts                    # list the layouts
 echo "thilm rw]d" | shamy-tashih --to ar
 ```
+
+Use `--to-latin` on its own with text or standard input. It cannot be combined
+with `--layout`, `--to`, `--from`, `--detect`, `--recover`, `--layouts`, or `--digits`.
 
 ## Contributing
 

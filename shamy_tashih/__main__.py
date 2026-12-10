@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import __version__, convert, detect, fix, layout_names, looks_mislaid, recover
+from . import __version__, convert, detect, fix, layout_names, looks_mislaid, recover, to_latin_keys
 
 
 def main(argv=None) -> int:
@@ -22,14 +22,28 @@ def main(argv=None) -> int:
     )
     parser.add_argument("text", nargs="*", help="text to work on; reads standard input when empty")
     parser.add_argument("--to", metavar="LAYOUT", help="layout the text was meant to be in, such as ar or ru")
-    parser.add_argument("--from", dest="source", metavar="LAYOUT", default="", help="layout that was actually active (default: US)")
+    parser.add_argument("--from", dest="source", metavar="LAYOUT", help="layout that was actually active (default: US)")
     parser.add_argument("--detect", action="store_true", help="rank the possible readings instead of choosing one")
     parser.add_argument("--recover", action="store_true", help="choose a reading only when it is convincing")
     parser.add_argument("--layouts", action="store_true", help="list the known layouts and exit")
     parser.add_argument("--layout", action="store_true", help="decode wrong-layout Arabic")
     parser.add_argument("--digits", action="store_true", help="convert Arabic-Indic digits to ASCII digits")
+    parser.add_argument("--to-latin", action="store_true", help="print the US keys for Arabic-layout text")
     parser.add_argument("--version", action="version", version="shamy-tashih " + __version__)
     args = parser.parse_args(argv)
+
+    if args.to_latin:
+        for flag, supplied in (
+            ("--layout", args.layout),
+            ("--to", args.to is not None),
+            ("--from", args.source is not None),
+            ("--detect", args.detect),
+            ("--recover", args.recover),
+            ("--layouts", args.layouts),
+            ("--digits", args.digits),
+        ):
+            if supplied:
+                parser.error(f"--to-latin cannot be used with {flag}")
 
     if args.layouts:
         sys.stdout.write(" ".join(layout_names()) + "\n")
@@ -45,7 +59,9 @@ def main(argv=None) -> int:
             sys.stdout.write("%s%s\n" % (candidate, mark))
         return 0
 
-    if args.to:
+    if args.to_latin:
+        result = to_latin_keys(text)
+    elif args.to:
         result = convert(text, args.source or "us", args.to)
     elif args.recover or args.layout:
         result = recover(text, target="ar" if args.layout else "")
