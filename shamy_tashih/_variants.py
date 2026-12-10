@@ -22,6 +22,14 @@ ARABIC_INDIC = {ord(c): str(i) for i, c in enumerate("\u0660\u0661\u0662\u0663\u
 EXTENDED_ARABIC_INDIC = {ord(c): str(i) for i, c in enumerate("\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9")}
 
 
+def to_ascii_digits(text: str) -> str:
+    """Convert Arabic-Indic and Extended Arabic-Indic digits to ASCII digits.
+
+    Only the digits change. Letters, marks and everything else are returned as is.
+    """
+    return text.translate(ARABIC_INDIC).translate(EXTENDED_ARABIC_INDIC)
+
+
 def fix_variants(text: str, digits: bool = False) -> str:
     """Fold keyboard-variant letters to their Arabic forms and drop invisible debris.
 
@@ -40,6 +48,5 @@ def fix_variants(text: str, digits: bool = False) -> str:
         out.append(LOOKALIKES.get(char, char))
     cleaned = "".join(out)
     if digits:
-        cleaned = cleaned.translate(ARABIC_INDIC)
-        cleaned = cleaned.translate(EXTENDED_ARABIC_INDIC)
+        cleaned = to_ascii_digits(cleaned)
     return cleaned

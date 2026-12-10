@@ -36,7 +36,7 @@ from ._keyboard import (
 from ._layout import fix_layout, looks_mislaid, to_arabic_keys, to_latin_keys
 from ._pinyin import looks_like_pinyin
 from ._spacing import fix_spacing, squeeze_repeats
-from ._variants import fix_variants
+from ._variants import fix_variants, to_ascii_digits
 
 __version__ = "0.2.0"
 
@@ -60,6 +60,7 @@ __all__ = [
     "looks_mislaid",
     "squeeze_repeats",
     "to_arabic_keys",
+    "to_ascii_digits",
     "to_latin_keys",
 ]
 
