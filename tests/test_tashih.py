@@ -16,6 +16,7 @@ from shamy_tashih import (
     looks_mislaid,
     squeeze_repeats,
     to_arabic_keys,
+    to_ascii_digits,
     to_latin_keys,
 )
 
@@ -107,6 +108,16 @@ def test_digits_are_only_converted_when_asked_for():
     assert fix_variants("\u0662\u0660\u0662\u0666", digits=True) == "2026"
     assert fix_variants("\u06f2\u06f0\u06f2\u06f6", digits=True) == "2026"
 
+def test_to_ascii_digits_converts_both_digit_blocks():
+    assert to_ascii_digits("\u0662\u0660\u0662\u0666") == "2026"
+    assert to_ascii_digits("\u06f2\u06f0\u06f2\u06f6") == "2026"
+    assert to_ascii_digits("2026") == "2026"
+
+def test_to_ascii_digits_changes_nothing_but_digits():
+    assert to_ascii_digits("") == ""
+    assert to_ascii_digits("abc \u0662") == "abc 2"
+    # Unlike fix_variants(digits=True), letters and marks are left untouched.
+    assert to_ascii_digits("\u0645\u0640\u0631\u06a9") == "\u0645\u0640\u0631\u06a9"
 
 def test_ordinary_arabic_survives_variant_folding():
     line = "\u0645\u0631\u062d\u0628\u0627 \u0628\u0643 \u0641\u064a \u0627\u0644\u0642\u0627\u0647\u0631\u0629"
