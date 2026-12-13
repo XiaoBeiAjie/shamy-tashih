@@ -2,6 +2,7 @@ import doctest
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -294,3 +295,15 @@ def test_cli_reads_standard_input():
         check=True,
     )
     assert out.stdout.strip() == "\u0643\u062a\u0627\u0628"
+
+
+def test_example_script_runs_directly_from_the_checkout(monkeypatch):
+    # Keep installed copies and environment paths from masking checkout imports.
+    monkeypatch.delitem(ENV, "PYTHONPATH", raising=False)
+    out = _run(
+        [sys.executable, "-S", "examples/fix_typos.py"],
+        cwd=Path(__file__).resolve().parents[1],
+        capture_output=True,
+        check=True,
+    )
+    assert "فاهمة قصدي" in out.stdout
